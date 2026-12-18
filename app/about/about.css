@@ -1,0 +1,51 @@
+.info-prose .about-callout {
+  margin-block: 1.4rem;
+  text-align: center;
+  font: 400 clamp(1.8rem, 5vw, 2.4rem)/1.1 var(--font-realm), Georgia, serif;
+  color: var(--print);
+}
+
+.about-choir {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 0.25rem;
+  padding: 1.25rem 0.5rem 0.75rem;
+  border-bottom: var(--rule);
+}
+.about-choir > li {
+  width: clamp(3.6rem, 15vw, 5.25rem);
+}
+
+/* ---------- Songbook: one plaque per carol ---------- */
+
+.about-songbook {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 1.15rem;
+  border: var(--rule);
+  border-radius: 0.4rem;
+  background: var(--surface);
+}
+.about-songbook:hover { background: var(--highlight); }
+
+.about-note {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  border: var(--rule);
+  background: var(--primary);
+  color: var(--on-primary);
+  font-size: 1.1rem;
+}
+
+@supports (animation-timeline: view()) {
+  .about-songbook {
+    animation: info-rise linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 30%;
+  }
+}

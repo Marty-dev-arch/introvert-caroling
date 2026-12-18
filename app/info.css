@@ -1,0 +1,95 @@
+.info-eyebrow {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--print);
+}
+
+.info-footnote { font-weight: 800; }
+.info-hero[data-compact] { margin-bottom: 1rem; }
+.info-hero[data-compact] .moon { width: clamp(42px, 6vw, 90px); right: 3%; }
+
+@media (max-width: 639px) {
+  .info-hero .moon { right: 2%; width: 32px; }
+}
+
+.info-prose {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+.info-prose p + p, .info-prose p + ul, .info-prose ul + p { margin-top: 1rem; }
+.info-prose strong { font-weight: 900; }
+.info-prose ul { list-style: square; padding-inline-start: 1.5rem; }
+.info-prose li + li { margin-top: 0.7rem; }
+.info-prose li::marker { color: var(--print); }
+
+.info-prose a:not(.realm-cta) {
+  text-decoration: underline 2px var(--primary);
+  text-underline-offset: 0.2em;
+  overflow-wrap: anywhere;
+}
+.info-prose a:not(.realm-cta):hover { color: var(--print); }
+
+.info-panel-title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  font: 400 clamp(1.45rem, 3.4vw, 1.75rem)/1.2 var(--font-realm), Georgia, serif;
+}
+.info-panel-title > svg, .gilded-card-sigil {
+  flex: none;
+  width: 1.6rem;
+  color: color-mix(in oklab, var(--el), var(--ink) 60%);
+}
+
+.gilded-card-inner {
+  padding: clamp(1.15rem, 3vw, 1.65rem);
+  background: color-mix(in oklab, var(--el), var(--paper) 75%);
+  border-radius: inherit;
+  height: 100%;
+}
+
+.info-contact-link { font-weight: 800; font-variant-numeric: tabular-nums; }
+
+.info-toc {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+}
+.info-toc a {
+  display: inline-block;
+  padding: 0.55rem 1rem;
+  border: var(--rule);
+  border-radius: 0.4rem;
+  background: var(--surface);
+  font-weight: 800;
+}
+.info-toc a:hover { background: var(--highlight); }
+
+/* Jump targets clear the top of the screen. */
+.realm [id] {
+  scroll-margin-top: 1.5rem;
+}
+
+/* ---------- Scroll reveal ---------- */
+
+@supports (animation-timeline: view()) {
+  .gilded-card-frame,
+  .info-rise {
+    animation: info-rise linear both;
+    animation-timeline: view();
+    animation-range: entry 5% cover 25%;
+  }
+}
+
+@keyframes info-rise {
+  from {
+    opacity: 0.7;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

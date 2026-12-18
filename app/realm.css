@@ -1,0 +1,556 @@
+/* The night palette belongs to the show, including the builder preview. */
+.realm {
+  --night: var(--paper);
+  --dusk: #3a2d6e;
+  --gold: #e9c983;
+  --gold-deep: #a87b34;
+  --gold-light: #fff1c9;
+  --frost: #a9e2ff;
+  --ember: #ffb08a;
+  --silhouette: #0a0d25;
+}
+
+.stage-page, .preview-dialog {
+  --ink: #fff8e6;
+  --ink-soft: #d4d3ee;
+  --surface: #20254b;
+  --rule: 2px solid var(--ink);
+  --offset: 3px 3px var(--ink);
+  color: var(--ink);
+  background: var(--night);
+  color-scheme: dark;
+}
+
+.stage-sky { --horizon-glow: color-mix(in oklab, var(--lantern), transparent 55%); }
+
+.realm-title, .realm-heading, .realm-step-title, .roster-name, .realm-cta {
+  font-family: var(--font-realm), Georgia, serif;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+
+.flourish { max-width: 100%; }
+.quest-step { flex-wrap: wrap; }
+.quest-step > div { flex: 1 1 10rem; min-width: 0; overflow-wrap: anywhere; }
+.quest-panel .realm-cta { max-width: 100%; flex-wrap: wrap; }
+.realm-step-title { font-size: 1.45rem; }
+.realm-heading { font-size: clamp(2rem, 4.8vw, 3.5rem); }
+
+/* The invitation */
+.realm-sky {
+  background:
+    radial-gradient(120% 55% at 50% 100%, var(--horizon-glow, rgb(215 38 61 / 0.4)), transparent 62%),
+    radial-gradient(55% 38% at 50% 30%, rgb(255 226 160 / 0.13), transparent 70%),
+    linear-gradient(180deg, var(--night) 0%, #1a1b4b 42%, #2c2563 72%, var(--dusk) 100%);
+}
+
+.cover {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  min-height: min(860px, calc(100svh - 77px));
+  padding-bottom: clamp(8rem, 12vw, 13rem);
+}
+
+.realm-hero-content { width: 100%; padding-inline: min(1rem, 4vw); }
+.realm-relic {
+  width: min(62vw, 35rem, 60svh);
+  margin-top: 1.35rem;
+  aspect-ratio: 620 / 286;
+  min-height: 0;
+}
+
+.realm-relic::after {
+  content: "";
+  position: absolute;
+  bottom: 96%;
+  left: 50%;
+  height: calc(4% + 1.35rem);
+  border-left: 2px solid var(--ink);
+}
+
+.sigil-band { animation: cloud-bob 4s ease-in-out infinite; --dir: 1; }
+
+.realm-title {
+  color: var(--gold-light);
+  line-height: 1.1;
+}
+
+@media (forced-colors: none) {
+  .realm-title {
+    background: linear-gradient(180deg, #fffaf0, var(--gold-light) 30%, var(--gold) 62%, var(--gold-deep));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+.realm-heading { color: var(--gold-light); }
+
+.cover .realm-title {
+  margin-block: 0.16em 0.24em;
+  font-size: clamp(2rem, 10.4vw, 6.6rem);
+}
+
+.cover-intro {
+  max-width: min(47ch, 58vw);
+  font-size: clamp(1.1rem, 1.58vw, 1.4rem);
+  line-height: 1.48;
+  font-weight: 500;
+  text-wrap: balance;
+  margin-bottom: clamp(1.5rem, 3.8vh, 2.5rem);
+}
+
+.cover-landscape { height: clamp(9rem, 16vw, 18rem); }
+.realm-stars circle { fill: var(--ink); opacity: 0.4; }
+.cover .cloud-bank { bottom: max(0px, 70px - 6vw); width: min(30vw, 480px); }
+.cover .moon { top: 3rem; }
+.cover .sleigh-flight {
+  top: calc(3rem + clamp(48px, 6vw, 95px) - 2vw);
+  animation-delay: -10s;
+}
+.cover .parol { filter: drop-shadow(0 0.15rem 0 #ffdf93); }
+.cover .realm-relic::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(closest-side, #ffb72922, transparent);
+}
+.info-hero .moon { top: 5%; width: clamp(54px, 8vw, 126px); }
+
+@media (max-width: 639px) {
+  .cover {
+    --flight-height: clamp(9.5rem, 23svh, 12rem);
+    min-height: min(48rem, calc(100svh - 62px));
+    padding-bottom: calc(var(--flight-height) + 4rem);
+  }
+  .cover .realm-title { font-size: 11.5vw; margin-block: 0.25em 0.35em; }
+  .cover-intro { max-width: min(32ch, 100%); }
+  .cover .realm-cta { max-width: 100%; padding-inline: min(2rem, 7vw); }
+  .cover .realm-cta svg { flex: none; }
+  .cover .cloud-bank { width: min(53vw, 13rem); bottom: 1.6rem; }
+  .realm-relic { width: 100%; }
+  .cover .moon { width: 48px; right: 20%; top: auto; bottom: var(--flight-height); animation: none; }
+  .cover .sleigh-flight { top: auto; bottom: calc(var(--flight-height) + 0.6rem); width: min(32vw, 130px); left: 51%; }
+  .cover .cloud-bank-left { left: -6%; }
+  .cover .cloud-bank-right { right: -4%; }
+  .cover-landscape { height: 8.5rem; }
+  .cover .cloud-art { transform-origin: top; scale: 1 1.16; }
+}
+
+.star-twinkle {
+  animation: twinkle 3.2s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.mote {
+  position: absolute;
+  bottom: 18%;
+  border-radius: 50%;
+  opacity: 0;
+  filter: blur(0.5px);
+  background: currentColor;
+  box-shadow: 0 0 10px 2px currentColor;
+  animation-name: mote-rise;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes mote-rise {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  15% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(28px, -62vh);
+  }
+}
+
+.village-lights {
+  filter: drop-shadow(0 0 4px #ffb84d);
+}
+
+/* Voice colours are printed behind each singer. */
+.roster-card {
+  transition: transform 150ms ease-out;
+}
+.roster-card:hover { transform: translateY(-4px); }
+.roster-card:is(:hover,:active) .character-body { animation-play-state: running; }
+
+.roster-frame, .quest-panel, .gilded-card-frame, .porch-card-frame {
+  height: 100%;
+  border: var(--rule);
+  border-radius: 0.5rem;
+  box-shadow: var(--offset);
+  background: var(--surface);
+}
+
+.roster-inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: inherit;
+  overflow: hidden;
+  background: color-mix(in oklab, var(--el), var(--paper) 68%);
+  padding-top: 0.45rem;
+}
+
+.roster-sigil {
+  position: absolute;
+  inset: 0.75rem auto auto 0.75rem;
+  width: 1.25rem;
+}
+.roster-plate {
+  display: grid;
+  place-items: center;
+  margin-top: 1rem;
+  padding: 0.8rem 0.25rem;
+  border-top: var(--rule);
+  background: var(--surface);
+  text-align: center;
+  gap: 0.25rem;
+}
+.roster-notes { color: var(--print); font-weight: 900; font-size: 0.9rem; letter-spacing: 0.14em; }
+.roster-name { font-size: clamp(1.1rem, 2vw, 1.45rem); }
+
+.quest-panel {
+  position: relative;
+  height: auto;
+  padding: clamp(1.25rem, 4vw, 3rem);
+}
+.quest-corner {
+  position: absolute;
+  margin: 0.45rem;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.quest-marker {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.6rem;
+  height: 2.6rem;
+  border: var(--rule);
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-size: 1.25rem;
+  font-weight: 900;
+}
+
+/* ---------- Cloud banks on both sides of the hero ---------- */
+
+.cloud-bank {
+  --dir: 1;
+  position: absolute;
+  z-index: 2;
+  bottom: 13%;
+  left: -3%;
+  width: clamp(190px, 36vw, 600px);
+  aspect-ratio: 560 / 440;
+  pointer-events: none;
+  /* part like curtains on load, then float */
+  animation:
+    cloud-open 1.9s cubic-bezier(0.22, 0.8, 0.25, 1) 0.05s both,
+    cloud-bob 8s ease-in-out 2s infinite;
+}
+
+.cloud-bank-right {
+  --dir: -1;
+  left: auto;
+  right: -3%;
+  animation-delay: 0.15s, 2.6s;
+}
+
+.cloud-art {
+  overflow: visible;
+  filter: drop-shadow(0 0 22px rgb(196 186 255 / 0.28)) drop-shadow(0 12px 18px rgb(8 10 30 / 0.45));
+}
+
+@keyframes cloud-open {
+  from {
+    translate: calc(var(--dir) * 42%) 6%;
+    opacity: 0.6;
+  }
+  to {
+    translate: 0 0;
+    opacity: 1;
+  }
+}
+
+@keyframes cloud-bob {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: calc(var(--dir) * -6px) -8px;
+  }
+}
+
+/* On phones the banks sit lower, under the button. */
+@media (max-width: 639px) {
+  .cloud-bank {
+    bottom: 4%;
+    left: -12%;
+    width: 58vw;
+  }
+  .cloud-bank-right {
+    left: auto;
+    right: -12%;
+  }
+}
+
+/* ---------- Scroll: the scene comes apart, then each section is revealed ----------
+   Uses scroll-driven animations where the browser has them; elsewhere the page
+   simply stays still, fully visible. */
+
+@supports (animation-timeline: view()) {
+  /* Clouds fly off to the sides and up as you scroll past the hero. */
+  .cloud-drift {
+    animation: cloud-fly linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 85vh;
+  }
+
+  /* Depth: stars and far peaks lag behind, the relic sinks and fades. */
+  .realm-stars {
+    animation: lag-down linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 100vh;
+  }
+  .horizon-far {
+    animation: peaks-lag linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 100vh;
+  }
+  .realm-relic {
+    animation: relic-away linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 90vh;
+  }
+
+  .roster-frame, .quest-step, .reveal-heading {
+    animation: print-rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 18%;
+  }
+}
+
+@keyframes print-rise {
+  from { opacity: 0.7; transform: translateY(12px); }
+}
+
+@keyframes cloud-fly {
+  to {
+    transform: translate(calc(var(--dir) * -62%), -22%) scale(1.12);
+    opacity: 0.15;
+  }
+}
+
+@keyframes lag-down {
+  to {
+    transform: translateY(22%);
+  }
+}
+
+@keyframes peaks-lag {
+  to {
+    transform: translateY(34px);
+  }
+}
+
+@keyframes relic-away {
+  to {
+    transform: translateY(6%) scale(0.86);
+    opacity: 0.3;
+  }
+}
+
+.moon {
+  position: absolute;
+  z-index: 0;
+  top: 108px;
+  right: 9%;
+  width: clamp(96px, 12vw, 190px);
+  filter: drop-shadow(0 0 30px rgb(255 236 180 / 0.45)) drop-shadow(0 0 90px rgb(255 236 180 / 0.2));
+}
+
+/* Resting spot: in front of the moon. The flight starts off to the left. */
+.sleigh-flight {
+  position: absolute;
+  z-index: 1;
+  top: 150px;
+  left: 74%;
+  width: clamp(170px, 22vw, 320px);
+  pointer-events: none;
+  animation: sleigh-fly 16s linear infinite;
+}
+
+.sleigh {
+  overflow: visible;
+  /* a faint moonlit rim so the silhouette reads against the night too */
+  filter: drop-shadow(0 0 1px rgb(255 236 180 / 0.75)) drop-shadow(0 0 7px rgb(255 236 180 / 0.25));
+}
+
+/* The whole team, Rudolph's nose included, bobs together. Own layers, so the moonlit
+   rim (a filter) isn't repainted on every frame of the flight. */
+.sleigh {
+  animation: sleigh-bob 1.4s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.sleigh-flight {
+  will-change: translate;
+}
+
+.rudolph-nose,
+.rudolph-glow {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.rudolph-nose {
+  filter: drop-shadow(0 0 3px #ff2a2a);
+  animation: nose-blink 1.6s ease-in-out infinite;
+}
+.rudolph-glow {
+  animation: nose-glow 1.6s ease-in-out infinite;
+}
+
+@keyframes sleigh-fly {
+  from { translate: calc(-75vw - 100%) 2rem; }
+  to { translate: 50vw -1rem; }
+}
+
+@keyframes sleigh-bob {
+  from {
+    transform: translateY(-2px);
+  }
+  to {
+    transform: translateY(2px);
+  }
+}
+
+@keyframes nose-blink {
+  0%,
+  100% {
+    opacity: 0.75;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes nose-glow {
+  0%,
+  100% {
+    transform: scale(0.8);
+    opacity: 0.25;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 0.55;
+  }
+}
+
+@media (max-width: 639px) {
+  .moon {
+    top: 96px;
+    right: 6%;
+  }
+  .sleigh-flight {
+    top: 122px;
+    left: 52%;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .moon {
+    animation: moon-lag linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 100vh;
+  }
+}
+
+@keyframes moon-lag {
+  to {
+    transform: translateY(140px);
+  }
+}
+
+/* ---------- Music button ---------- */
+
+.music-toggle {
+  position: fixed;
+  z-index: 30;
+  right: 1.25rem;
+  bottom: max(0.85rem, env(safe-area-inset-bottom));
+  max-width: calc(100vw - 2.5rem);
+  padding: 0.6rem 1rem;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: min(0.95rem, 5vw);
+}
+
+@media (max-width: 480px) {
+  .music-toggle { padding: 0.55em 0.8em; }
+}
+
+.music-label {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.music-bars {
+  display: inline-flex;
+  flex: none;
+  align-items: flex-end;
+  gap: 2px;
+  width: 18px;
+  height: 16px;
+}
+.music-bars > span {
+  width: 3px;
+
+  border-radius: 2px;
+  background: currentColor;
+  height: 16px;
+  transform: scaleY(0.4);
+}
+.music-bars > span:nth-child(2) { transform: scaleY(1); }
+.music-bars > span:nth-child(3) { transform: scaleY(0.72); }
+.music-bars[data-on="true"] > span {
+  animation: eq 0.9s ease-in-out infinite alternate;
+}
+.music-bars[data-on="true"] > span:nth-child(2) {
+  animation-delay: -0.3s;
+}
+.music-bars[data-on="true"] > span:nth-child(3) {
+  animation-delay: -0.6s;
+}
+.music-bars[data-on="true"] > span:nth-child(4) {
+  animation-delay: -0.15s;
+}
+
+@keyframes eq {
+  from { transform: scaleY(0.2); }
+  to { transform: scaleY(1); }
+}
