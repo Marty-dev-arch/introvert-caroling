@@ -1,7 +1,5 @@
 # Credits
 
-Introvert Caroling adapts [AreYouLucky's Online Carolling](https://github.com/AreYouLucky/online-carolling). The original project provided the carol builder, performances, music and artwork.
-
 ## Characters and props
 
 **Anime-style carolers** (`public/characters/anime/`: Yuki, Hoshi, Mochi, Kitsune, Tala),

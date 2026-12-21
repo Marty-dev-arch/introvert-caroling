@@ -32,7 +32,7 @@ Use Node.js 24 or newer and npm. The project uses Next.js 16, React 19, TypeScri
 ```sh
 git clone https://github.com/Marty-dev-arch/introvert-caroling.git
 cd introvert-caroling
-npm ci
+npm install
 npm run dev
 ```
 
@@ -69,4 +69,4 @@ The [builder](components/builder) creates the greeting. [Payload handling](lib/p
 
 ## Credits
 
-Adapted from [AreYouLucky’s Online Carolling](https://github.com/AreYouLucky/online-carolling). See [CREDITS.md](CREDITS.md) for the artwork, melodies, fonts and licenses.
+See [CREDITS.md](CREDITS.md) for the artwork, melodies, fonts and licenses.
