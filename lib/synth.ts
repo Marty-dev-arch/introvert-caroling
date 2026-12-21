@@ -12,8 +12,8 @@
  *             half beat, jingle bells on the beat
  *
  * Notes are scheduled a little ahead of time (lookahead scheduler), so timing
- * stays tight even if the main thread is busy. Call `start()` from a tap/click:
- * browsers only allow sound after a user gesture.
+ * stays tight even if the main thread is busy. Start playback from a user
+ * gesture or once the browser has allowed the audio context to run.
  */
 import type { Carol } from "./carols";
 import { bandHits, type Instrument } from "./band";

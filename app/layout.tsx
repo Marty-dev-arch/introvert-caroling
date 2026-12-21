@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import Script from 'next/script'
 import { Bagel_Fat_One, Marcellus, Nunito } from 'next/font/google'
 import { Logo } from '@/components/Logo'
+import { ClickFireworks } from '@/components/ClickFireworks'
 import { SiteFooter } from '@/components/SiteFooter'
 import { Snowfall } from '@/components/Snowfall'
 import { ThemeSwitcher } from '@/components/ThemeSwitcher'
@@ -97,6 +98,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       </head>
       <body className="flex min-h-full flex-col overflow-x-hidden">
         <Snowfall />
+        <ClickFireworks />
 
         <header className="site-header relative z-20 flex w-full items-center justify-between">
           <Logo />

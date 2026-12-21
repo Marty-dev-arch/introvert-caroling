@@ -20,7 +20,7 @@ const VOLUME = 0.4;
 const GAP_MS = 1800;
 /** Remembers a visitor who turned the music off. */
 const STORAGE_KEY = "welcome-music";
-/** Events that count as a user gesture, which browsers require before sound. */
+/** Fallback when the browser requires user interaction before sound. */
 const GESTURES = ["pointerdown", "pointerup", "keydown", "touchend"] as const;
 
 class Playlist {
@@ -67,40 +67,32 @@ class Playlist {
   }
 }
 
-/**
- * Background carols for the welcome page, with an on/off button.
- * Browsers only allow sound after the visitor interacts, so the music starts on
- * their first tap, click or key press (unless they turned it off before).
- */
+/** Try autoplay on arrival, respecting the visitor's last choice. */
 export function WelcomeMusic() {
   const [title, setTitle] = useState<string | null>(null);
   const playlist = useRef<Playlist | null>(null);
-  /** Stops waiting for a first gesture (once the visitor has chosen with the button). */
-  const stopListeningRef = useRef<() => void>(() => {});
+  const autoplay = useRef<AbortController | null>(null);
 
   useEffect(() => {
     const list = new Playlist(setTitle);
     playlist.current = list;
 
-    const stopListening = () => {
-      for (const type of GESTURES)
-        window.removeEventListener(type, onGesture, true);
-    };
-    stopListeningRef.current = stopListening;
+    const controller = new AbortController();
+    autoplay.current = controller;
+    const { signal } = controller;
 
-    function onGesture(event: Event) {
-      // The music button handles its own clicks.
-      if (
-        event.target instanceof Element &&
-        event.target.closest("[data-music-toggle]")
-      )
-        return;
-      const ctx = getAudioContext();
-      void ctx.resume().then(() => {
-        if (ctx.state !== "running" || list.playing) return;
-        stopListening();
-        list.play();
-      });
+    async function tryStart(event?: Event) {
+      if (event?.target instanceof Element && event.target.closest("[data-music-toggle]")) return;
+      try {
+        const ctx = getAudioContext();
+        await ctx.resume();
+        // A blocked resume can resolve after navigation or a manual toggle.
+        if (signal.aborted || ctx.state !== "running") return;
+      } catch {
+        return; // Leave the gesture listeners available for another attempt.
+      }
+      controller.abort();
+      list.play();
     }
 
     let turnedOff = false;
@@ -111,14 +103,15 @@ export function WelcomeMusic() {
     }
     if (!turnedOff) {
       for (const type of GESTURES)
-        window.addEventListener(type, onGesture, true);
+        window.addEventListener(type, tryStart, { capture: true, signal });
+      void tryStart();
     }
 
     const onVisibility = () => list.setMuted(document.hidden);
     document.addEventListener("visibilitychange", onVisibility);
 
     return () => {
-      stopListening();
+      controller.abort();
       document.removeEventListener("visibilitychange", onVisibility);
       list.stop();
     };
@@ -129,7 +122,7 @@ export function WelcomeMusic() {
   const toggle = () => {
     const list = playlist.current;
     if (!list) return;
-    stopListeningRef.current();
+    autoplay.current?.abort();
     const next = !list.playing;
     try {
       localStorage.setItem(STORAGE_KEY, next ? "on" : "off");
