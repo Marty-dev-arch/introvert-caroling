@@ -46,6 +46,11 @@
     linear-gradient(180deg, var(--night) 0%, #1a1b4b 42%, #2c2563 72%, var(--dusk) 100%);
 }
 
+/* Blend the clipped moonlight into the header above the sky. */
+.realm-sky:not(.stage-sky) {
+  mask-image: linear-gradient(transparent, black .75rem);
+}
+
 .cover {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -348,11 +353,22 @@
     animation-range: 0 90vh;
   }
 
-  .roster-frame, .quest-step, .reveal-heading {
+  .roster-card { view-timeline-name: --singer; }
+  .roster-frame {
+    animation: singer-flip linear both;
+    animation-timeline: --singer;
+  }
+  .quest-step, .reveal-heading {
     animation: print-rise linear both;
     animation-timeline: view();
     animation-range: entry 0% cover 18%;
   }
+}
+
+@keyframes singer-flip {
+  from { transform: perspective(900px) rotateY(78deg); }
+  21%, 79% { transform: perspective(900px) rotateY(0); }
+  to { transform: perspective(900px) rotateY(-78deg); }
 }
 
 @keyframes print-rise {

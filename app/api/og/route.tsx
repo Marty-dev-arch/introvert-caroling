@@ -13,7 +13,7 @@ import { ImageResponse } from "next/og";
 import { SantaHat } from "@/components/SantaHat";
 import { getCarol } from "@/lib/carols";
 import { getCharacter, type Character } from "@/lib/characters";
-import { decodeCarol } from "@/lib/payload";
+import { decodeCarol, doorName } from "@/lib/payload";
 import { STAGE_COPY } from "@/lib/stage-copy";
 import { getTheme } from "@/lib/themes";
 
@@ -84,7 +84,7 @@ export async function GET(request: Request) {
   // In the language the sender chose for the carol page.
   const copy = STAGE_COPY[carol?.lg ?? "en"];
   const kicker = carol ? copy.knock : "E-Caroling";
-  const title = carol ? copy.isCaroling(carol.f) : "Send a singing Christmas carol";
+  const title = carol ? copy.isCaroling(doorName(carol)) : "Send a singing Christmas carol";
   const subtitle = carol
     ? copy.previewLine(song?.title ?? "a carol")
     : "Pick cute carolers and a song, then share the link 🎶";

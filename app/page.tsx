@@ -10,6 +10,7 @@ import { SectionHeading, PanelCorners } from "@/components/realm/InfoPage";
 import { Horizon, Motes, Starfield } from "@/components/realm/Scenery";
 import { Moon, SantaSleigh } from "@/components/realm/Sleigh";
 import { WelcomeMusic } from "@/components/realm/WelcomeMusic";
+import { WallPreview } from "@/components/wall/WallPreview";
 import { CHARACTERS } from "@/lib/characters";
 import { SITE_DESCRIPTION, homeJsonLd, jsonLdScript, pageMetadata } from "@/lib/seo";
 import "./realm.css";
@@ -143,6 +144,7 @@ export default function Home() {
         </div>
       </section>
 
+      <WallPreview />
       <AdSlot className="mx-auto mt-14 max-w-3xl px-5 sm:px-8" />
 
       <WelcomeMusic />

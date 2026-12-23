@@ -1,4 +1,4 @@
-package-lock.json
+npm-shrinkwrap.json
 .env*
 .npmrc
 *.pem
@@ -13,9 +13,14 @@ credentials.json
 .codex/
 .skills/
 .unslop-anything/
+.impeccable/
+.everysprint/
+supabase/.temp/
+supabase/.branches/
 AGENTS.md
 SKILL.md
 SKILLS.md
 skills-lock.json
 PLAN.md
+CI & CD PIPELINE.md
 docs/

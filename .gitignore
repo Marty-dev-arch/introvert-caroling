@@ -2,7 +2,7 @@
 
 # dependencies
 /node_modules
-/package-lock.json
+/npm-shrinkwrap.json
 /.pnp
 .pnp.*
 .yarn/*
@@ -47,12 +47,19 @@ credentials.json
 .claude/
 .skills/
 .unslop-anything/
+.impeccable/
+.everysprint/
+supabase/.temp/
+supabase/.branches/
 AGENTS.md
 SKILL.md
 SKILLS.md
 skills-lock.json
 /PLAN.md
+/CI & CD PIPELINE.md
+/docs/CI-CD.md
 /docs/CHANGELOG.md
+/docs/WISH-WALL.md
 .idea/
 .vscode/
 

@@ -217,6 +217,20 @@ a:is(.btn-soft,.btn-candy,.realm-cta):hover {
   margin-left: auto;
 }
 
+.wall-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-left: clamp(1rem, 4vw, 4rem);
+  color: var(--ink);
+  font: 1.15rem var(--font-realm), Georgia, serif;
+}
+@media (max-width: 630px) {
+  .site-header .wall-link { margin-left: auto; }
+  .site-header fieldset { flex-basis: 100%; justify-content: center; }
+  .site-header .ornament { width: 46px; }
+}
+
 .ornament {
   display: grid;
   place-items: center;
@@ -233,7 +247,6 @@ a:is(.btn-soft,.btn-candy,.realm-cta):hover {
   background:
     radial-gradient(circle at 34% 30%, rgb(255 255 255 / 0.85) 0 14%, transparent 15%),
     var(--swatch);
-  box-shadow: inset 0 -4px 0 rgb(0 0 0 / 0.18);
   transition: rotate 120ms ease-out;
 }
 
@@ -252,13 +265,13 @@ a:is(.btn-soft,.btn-candy,.realm-cta):hover {
 .ornament:hover .ornament-ball { rotate: -15deg; }
 
 .ornament input:checked + .ornament-ball {
-  outline: 2px solid var(--ink);
-  outline-offset: 3px;
+  translate: 0 -3px;
 }
 
-.ornament input:focus-visible + .ornament-ball {
-  outline: 3px dashed var(--ink);
-  outline-offset: 4px;
+.ornament:has(input:focus-visible) {
+  background: var(--ink-soft);
+  border-radius: .6rem;
+  outline: 2px solid transparent;
 }
 
 .parol {
@@ -971,7 +984,6 @@ html {
 ------------------------------------------------------------------- */
 .site-footer {
   overflow-wrap: anywhere;
-  background: linear-gradient(180deg, var(--paper), #1e1d48);
 }
 
 .footer-heading {
@@ -984,18 +996,16 @@ html {
 
 .footer-link {
   font-weight: 700;
-  color: var(--ink-soft);
-  text-decoration-line: underline;
-  text-decoration-color: transparent;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
-  transition:
-    color 0.15s ease,
-    text-decoration-color 0.15s ease;
-}
-.footer-link:hover {
   color: var(--ink);
-  text-decoration-color: var(--primary);
+}
+:is(.wall-link, .footer-link, .wall-action):is(:hover,:active) {
+  color: var(--primary);
+}
+:is(.wall-link, .footer-link, .wall-action):focus-visible {
+  background: var(--primary);
+  color: var(--on-primary);
+  outline-color: transparent;
+  border-radius: .25rem;
 }
 
 body:has(.music-toggle) .footer-base { padding-bottom: 3.5rem; }
