@@ -13,6 +13,7 @@ import {
   cleanQrPh,
   crc16,
   decodeCarol,
+  doorName,
   encodeCarol,
   formatMobile,
   normalizeCarol,
@@ -70,6 +71,24 @@ const rawLink = (data: unknown) =>
   Buffer.from(JSON.stringify(data)).toString("base64url");
 
 describe("encode / decode", () => {
+  it("keeps legacy senders open and surprise names out of the door", () => {
+    assert.equal(doorName(decodeCarol(encodeCarol(sample))!), "Jan");
+    const surprise = decodeCarol(encodeCarol({ ...sample, identity: "surprise" }))!;
+    assert.equal(doorName(surprise), "Someone");
+    assert.equal(surprise.f, "Jan");
+  });
+
+  it("omits names and payment data from anonymous links in both directions", () => {
+    const input = { ...sample, identity: "anonymous", w: "gcash", n: "09171234567", q: qrPh() } as const;
+    const encoded = encodeCarol(input);
+    const raw = JSON.parse(Buffer.from(encoded, "base64url").toString());
+    for (const key of ["f","to","p","w","n","q"]) assert.equal(key in raw, false);
+    const anonymous = decodeCarol(encoded)!;
+    assert.equal(anonymous.identity, "anonymous");
+    assert.equal(anonymous.f, "");
+    assert.deepEqual(decodeCarol(rawLink(input)), anonymous);
+  });
+
   it("round-trips a full carol", () => {
     assert.deepEqual(decodeCarol(encodeCarol(sample)), sample);
   });

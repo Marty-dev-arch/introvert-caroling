@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import Script from 'next/script'
+import Link from 'next/link'
 import { Bagel_Fat_One, Marcellus, Nunito } from 'next/font/google'
 import { Logo } from '@/components/Logo'
 import { ClickFireworks } from '@/components/ClickFireworks'
@@ -102,6 +103,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
 
         <header className="site-header relative z-20 flex w-full items-center justify-between">
           <Logo />
+          <Link className="wall-link" href="/wish-wall">Wish Wall</Link>
           <ThemeSwitcher />
         </header>
 

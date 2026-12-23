@@ -31,6 +31,7 @@ import {
   cleanMobile,
   cleanPamaskoLink,
   cleanQrPh,
+  doorName,
   normalizeCarol,
 } from "@/lib/payload";
 import { useTheme } from "@/lib/use-theme";
@@ -62,6 +63,7 @@ type Draft = MessageFields &
   };
 
 const EMPTY_DRAFT: Draft = {
+  identity: "surprise",
   ch: [...DEFAULT_CHOIR],
   s: DEFAULT_CAROL,
   sc: DEFAULT_SCENE,
@@ -87,6 +89,7 @@ function loadDraft(): Draft {
       : EMPTY_DRAFT.ch;
     return {
       ch,
+      identity: saved.identity === "open" || saved.identity === "anonymous" ? saved.identity : "surprise",
       s: typeof saved.s === "string" && CAROLS.some((c) => c.id === saved.s) ? saved.s : DEFAULT_CAROL,
       sc: isSceneId(saved.sc) ? saved.sc : DEFAULT_SCENE,
       od: isOpenDate(saved.od) ? saved.od : "",
@@ -149,15 +152,16 @@ const MESSAGE_STEP = STEPS.findIndex((s) => s.id === "message");
 
 /** What still needs fixing, and the step (0-based) where each thing is fixed. */
 function checkDraft(draft: Draft) {
-  const usesWallet = draft.pm === "gcash" || draft.pm === "maya";
+  const named = draft.identity !== "anonymous";
+  const usesWallet = named && (draft.pm === "gcash" || draft.pm === "maya");
   const wallet = draft.pm === "maya" ? "Maya" : "GCash";
   // A wallet needs a valid number, a QR, or both; a half-typed number is an error even with a QR.
   const numberError = usesWallet && (draft.pn.trim() ? !cleanMobile(draft.pn) : !draft.pq);
-  const linkError = draft.pm === "link" && draft.p.trim() !== "" && !cleanPamaskoLink(draft.p);
+  const linkError = named && draft.pm === "link" && draft.p.trim() !== "" && !cleanPamaskoLink(draft.p);
   const tooLong = Array.from(draft.m).length > LIMITS.message;
   const missing: Missing[] = [
     draft.ch.length === 0 && { text: "Pick at least one caroler.", step: CHOIR_STEP },
-    !cleanName(draft.f) && {
+    named && !cleanName(draft.f) && {
       text: "Add your name in the From box.",
       step: MESSAGE_STEP,
     },
@@ -382,12 +386,12 @@ export function CarolBuilder() {
                   <LanguageChoice value={draft.lg} onChange={(lg) => update({ lg })} />
                 </div>
                 <div className="mt-8">
-                  <PamaskoFields
+                  {draft.identity === "anonymous" ? <p>Anonymous carols leave out pamasko details.</p> : <PamaskoFields
                     value={draft}
                     onChange={update}
                     numberError={numberError}
                     linkError={linkError}
-                  />
+                  />}
                 </div>
                 <div className="mt-8">
                   <OpenDateField value={draft.od} onChange={(od) => update({ od })} />
@@ -399,7 +403,7 @@ export function CarolBuilder() {
                   <p className="porch-card-title">Watch it first</p>
                   <p className="mt-1 text-ink-soft">
                     The knock, the door, your choir singing {song?.title}, then your note, just as{" "}
-                    {cleanName(draft.to) || "your friend"} will see it.
+                    {carol.to || "your friend"} will see it.
                   </p>
                   <button
                     type="button"
@@ -412,7 +416,7 @@ export function CarolBuilder() {
                 </div>
 
                 <div>
-                  <ShareActions path={path} missing={missing} from={carol.f} onFix={go} />
+                  <ShareActions path={path} missing={missing} from={doorName(carol)} onFix={go} />
                   <p className="mt-4 text-sm text-ink-soft">Your draft is saved on this device.</p>
                 </div>
               </div>
@@ -495,8 +499,8 @@ export function CarolBuilder() {
                 <Flourish className="mx-auto mt-5 w-40" />
 
                 <LetterCard
-                  from={cleanName(draft.f)}
-                  to={cleanName(draft.to)}
+                  from={carol.identity === "anonymous" ? doorName(carol) : carol.f}
+                  to={carol.to}
                   message={cleanMessage(draft.m)}
                   className="px-6 pt-3 pb-5"
                 />

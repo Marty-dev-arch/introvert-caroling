@@ -8,7 +8,7 @@ import { bandFor } from "@/lib/band";
 import { CAROLS, getCarol, type Carol } from "@/lib/carols";
 import { getCharacter, type VoicePart } from "@/lib/characters";
 import { formatOpenDate, msUntilOpen } from "@/lib/lock";
-import type { CarolPayload } from "@/lib/payload";
+import { doorName, type CarolPayload } from "@/lib/payload";
 import { nextScene, type SceneId } from "@/lib/scenes";
 import { CarolPlayer } from "@/lib/synth";
 import { buildTimeline, lineAt } from "@/lib/timeline";
@@ -68,10 +68,13 @@ type Props = {
   carol: CarolPayload;
   /** Shown to the sender from the builder: no ads or "carol back", and the lock can be skipped. */
   preview?: boolean;
+  gift?: string;
+  onDoorOpen?: () => void;
 };
 
-export function CarolPerformance({ carol, preview = false }: Props) {
+export function CarolPerformance({ carol, preview = false, gift, onDoorOpen }: Props) {
   const { language, copy, setLanguage } = useLanguage(carol.lg);
+  const from = doorName(carol, language);
 
   // The sender's carol first; after it, the visitor can request another.
   const [songId, setSongId] = useState(carol.s);
@@ -150,9 +153,13 @@ export function CarolPerformance({ carol, preview = false }: Props) {
   }, [stage, timeline]);
 
   // Move focus to the message when the song ends, for keyboard and screen reader users.
+  const privateShow = !!onDoorOpen;
   useEffect(() => {
-    if (stage === "done") endCard.current?.focus();
-  }, [stage]);
+    if (stage === "done") {
+      endCard.current?.focus();
+      if (privateShow) endCard.current?.scrollIntoView({ block: "start" });
+    }
+  }, [stage, privateShow]);
 
   // Stop the music (and a pending magic trick) if the visitor leaves the page.
   useEffect(
@@ -240,6 +247,7 @@ export function CarolPerformance({ carol, preview = false }: Props) {
   }
 
   function openDoor() {
+    onDoorOpen?.();
     if (locked && carol.od) {
       rattle(stageBox.current);
       say(copy.lockedBubble(formatOpenDate(carol.od, copy.locale, { weekday: false })));
@@ -286,7 +294,7 @@ export function CarolPerformance({ carol, preview = false }: Props) {
   return (
     <div className="stage relative flex flex-col items-center text-center" lang={copy.locale}>
       {/* The show opens: clouds part, the curtain draws back, then the knock. */}
-      <Entrance eyebrow={copy.presents(carol.f)} title={copy.carolFor(carol.to)} />
+      <Entrance eyebrow={copy.presents(from)} title={copy.carolFor(carol.to)} />
       <FxLayer ref={fx} />
       <p aria-live="polite" className="sr-only">
         {announcement}
@@ -300,7 +308,7 @@ export function CarolPerformance({ carol, preview = false }: Props) {
         {locked ? copy.notYet : stage === "door" ? copy.knock : `♪ ${song.title} ♪`}
       </p>
       <h1 className="realm-title stage-title mt-2 text-[clamp(1.6rem,5vw,2.6rem)] text-balance">
-        {copy.isCaroling(carol.f)}
+        {copy.isCaroling(from)}
       </h1>
       <Flourish className="stage-intro mt-2 w-40 [--d:2.3s]" />
 
@@ -314,9 +322,9 @@ export function CarolPerformance({ carol, preview = false }: Props) {
         <Door
           open={stage !== "door"}
           onOpen={openDoor}
-          from={carol.f}
+          from={from}
           sign={locked ? `🔒 ${openDate}` : copy.doorSign}
-          label={locked ? copy.lockedDoor(openDate) : copy.doorLabel(carol.f)}
+          label={locked ? copy.lockedDoor(openDate) : copy.doorLabel(from)}
           scene={scene}
           magic={magicCount}
         >
@@ -390,6 +398,7 @@ export function CarolPerformance({ carol, preview = false }: Props) {
 
       {stage === "done" ? (
         <Finale
+          gift={gift}
           ref={endCard}
           carol={carol}
           song={song}

@@ -9,5 +9,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "monthly",
     priority,
   });
-  return [page("/", 1), page("/create", 0.9), page("/about", 0.5), page("/privacy", 0.3), page("/contact", 0.3)];
+  return [page("/", 1), page("/create", 0.9), page("/wish-wall", 0.8), page("/about", 0.5), page("/privacy", 0.3), page("/contact", 0.3)];
 }

@@ -1,0 +1,233 @@
+.wall { color-scheme: dark; }
+.wish-heading { position: relative; z-index: 3; padding: 1.25rem 1rem 0; text-wrap: balance; }
+.wish-heading h1 { font-size: clamp(2.3rem, 5.9vw, 5.5rem); }
+.wish-heading > p { margin: .85rem auto; font-size: 1.1rem; }
+.wish-heading .realm-cta { margin-block: .6rem; padding: .8rem 1.8rem; }
+.wish-landscape { position: relative; height: 440px; isolation: isolate; }
+.wish-village { position: absolute; inset: auto 0 0; width: 100%; max-height: 95px; }
+.wish-landscape .moon { top: -32%; right: 8%; width: clamp(5.5rem,10vw,10rem); }
+.wish-landscape .sleigh-flight { top: -24%; left: 76%; width: min(19vw, 17rem); }
+.wish-pine {
+  width: clamp(320px, 100vw, 398px); aspect-ratio: 400/420; position: absolute;
+  bottom: 0; left: 50%; translate: -50% 0; z-index: 2;
+}
+.tree-wish {
+  position: absolute; translate: -50% -50%; display: grid; place-items: center;
+  width: 44px; height: 44px; border-radius: 8px;
+}
+.tree-wish .wish-box {
+  width: clamp(33px, 10vw, 39px); rotate: -5deg;
+  filter: drop-shadow(0 1px 0 #fff1c9) drop-shadow(0 3px 1px #08193070);
+}
+.tree-wish:nth-child(3n) .wish-box { rotate: 6deg; }
+.tree-wish:nth-child(3n+1) .wish-box { rotate: 1deg; }
+.tree-wish:is(:hover,:focus-visible,[data-found=true]:not([data-new=true])) { outline: 2px dashed #ffe3a5; outline-offset: 0; }
+.box-choice { display: grid; place-items: center; width: 44px; height: 44px; cursor: pointer; }
+.box-choice .wish-box { width: 36px; border-radius: 4px; }
+.box-choice input:checked + .wish-box { outline: 2px solid var(--gold); outline-offset: 2px; }
+.box-choice input:focus-visible + .wish-box { outline: 3px dashed var(--ink); outline-offset: 3px; }
+.wall-library { padding-top: 1rem; padding-bottom: 2rem; }
+.wall-tools, .wall-filters {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  column-gap: 1rem; row-gap: .65rem; padding-block: 1rem;
+}
+.wall-tools { margin-bottom: 1rem; }
+.wish-meta { margin-inline: .45rem; font-size: .95rem; }
+.wish-cards .wall-action { margin-right: .55rem; }
+.wish-cards .wall-action[aria-haspopup] { display: block; }
+.delete-actions { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-top: 1.5rem; }
+.delete-actions button { padding-inline: .4rem; font-size: 1rem; }
+.delete-actions .btn-candy { background: #ff8898; color: var(--paper); }
+.wall-dialog blockquote { font-size: 1.15rem; line-height: 1.6; }
+.wall-tools > label, .wall-filters > label { display: flex; align-items: center; gap: .6rem; }
+.wall-library h2, .wall-dialog > header h2, .wall-mail h3 {
+  font: clamp(1.45rem, 3.6vw, 2rem)/1.25 var(--font-realm), Georgia, serif;
+  color: var(--gold-light);
+}
+.wall-filters h2 { margin-right: auto; }
+.wall-filters { padding-top: .5rem; padding-bottom: 1.8rem; }
+.wall nav { display: flex; flex-wrap: wrap; gap: .25rem .75rem; }
+.wall nav button, .wall summary {
+  min-height: 44px; padding: .6rem .25rem; font-weight: 800;
+}
+.wall nav button:is([aria-pressed=true], :hover) { color: var(--gold); }
+.wall select, .wall textarea, .wall input:not([type=checkbox],[type=radio]) {
+  min-width: 0; max-width: 100%; min-height: 44px; padding: .6rem .75rem;
+  border: 1.5px solid #aaa9c6; background: var(--paper); color: var(--ink); border-radius: .4rem;
+  font-size: 1rem; font-weight: 500; caret-color: var(--gold);
+}
+.wall-dialog {
+  position: fixed; background: var(--surface); color: var(--ink); overscroll-behavior: contain;
+  width: min(34rem, 94%); max-height: 91dvh; margin: auto; padding: 0 clamp(1rem, 3vw, 1.75rem) 1.75rem;
+  border: var(--rule); border-radius: .6rem; box-shadow: 4px 4px var(--ink);
+}
+.wall-dialog:has(.stage) { width: min(54rem,96%); padding-inline: .5rem; }
+.wall-dialog .stage [tabindex="-1"] { scroll-margin-top: 7rem; }
+.wall-dialog > header {
+  position: sticky; top: 0; z-index: 5; background: var(--surface); padding: 1rem 0;
+}
+.wall-dialog::backdrop { background: #050921dc; }
+body:has(.wall-dialog[open]) { overflow: hidden; }
+.wall-dialog :is(select,textarea,input:not([type=checkbox],[type=radio])) { display: block; width: 100%; margin-top: .4rem; }
+.wall-dialog input[type=checkbox] { width: 1.4rem; height: 1.4rem; accent-color: var(--gold); }
+.wish-compose { display: grid; gap: 1rem; grid-template-columns: minmax(0,1fr); }
+.wish-compose label, .wish-compose legend { font-weight: 800; }
+.wish-compose p { color: var(--ink-soft); }
+.wish-compose details { border-block: 1px solid #777696; }
+.wish-compose details[open] { padding-bottom: 1rem; }
+.wish-compose .avatar-option { border: 2px solid transparent; border-radius: .45rem; }
+.wish-compose .avatar-option[aria-pressed=true] { border-color: var(--gold); }
+.wall-close.btn-soft { width: 44px; flex: none; padding: 0; background: var(--paper); box-shadow: 2px 2px var(--ink); }
+.wall #found-wish { outline: 2px dashed var(--gold); outline-offset: 4px; }
+.wall [role=alert] { color: #ffbdaf; margin-block: 1rem; }
+.wall-mail { margin-block: 1.75rem; border-top: 1px solid var(--gold); padding-top: 1rem; }
+.wall-mail p, .wall-quote { margin: .8rem 0; overflow-wrap: anywhere; }
+.wall-mail .btn-soft { margin: 0 .7rem .65rem 0; }
+.wall button:disabled { cursor: not-allowed; }
+@media (max-width: 830px) {
+  .wish-landscape .moon { top: -18%; }
+  .wish-landscape .sleigh-flight { top: -12%; }
+}
+@media (max-width: 620px) {
+  .wall-dialog:has(.wish-compose) { max-height: 94dvh; padding-bottom: 1rem; }
+  .wish-compose { gap: .75rem; }
+  .wish-landscape { height: min(109vw, 445px); }
+  .wish-landscape .moon { top: -3%; right: 4%; width: 13vw; }
+  .wish-landscape .sleigh-flight { top: 1%; left: 71%; width: 27vw; }
+  .wish-heading > p { font-size: 1rem; }
+  .wall-tools, .wall-filters { justify-content: center; }
+  .wall-filters h2 { width: 100%; text-align: center; }
+}
+
+/* The paper is the reading surface. Its controls stay in place as it unfolds. */
+.wall-dialog:has(.wish-letter) {
+  padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none;
+}
+.wish-letter {
+  position: relative; isolation: isolate; overflow-wrap: anywhere;
+  background: var(--surface); color: var(--ink);
+  padding: 0 clamp(1rem, 5vw, 2rem) 1rem;
+  border: var(--rule); border-radius: .65rem;
+}
+.wish-letter > header {
+  position: sticky; top: 0; z-index: 2;
+  background: var(--surface); padding: 1.4rem 0 .8rem;
+}
+.wish-letter h2 { color: var(--gold-light); font: clamp(1.4rem, 5vw, 2rem)/1.2 var(--font-realm), Georgia, serif; }
+.wish-letter .wish-card { height: auto; padding: .65rem 0 3.25rem; }
+.wish-letter .wish-box { margin-left: auto; width: 40px; rotate: 8deg; }
+.wish-letter .wish-card > p { font-size: 1.2rem; margin-top: 1.3rem; }
+.wall .wish-body, .wall-dialog .wish-card > p {
+  line-height: 1.7;
+  min-height: 3lh;
+  background-color: transparent;
+  background-image: linear-gradient(to top, #aab7ef52 1px, transparent 1px);
+  background-size: 100% 1lh;
+  background-origin: content-box;
+  background-clip: content-box;
+  background-attachment: local;
+}
+.wall-reactions {
+  position: relative; display: flex; justify-content: center; gap: clamp(.35rem, 2.4vw, 1rem);
+}
+.wall-reactions button {
+  display: grid; place-items: center; min-width: 48px; min-height: 48px;
+  background: var(--paper); border: 2px solid transparent; border-radius: 50%;
+  user-select: none; -webkit-touch-callout: none; touch-action: manipulation;
+}
+.wall-reactions button[aria-pressed=true] { border-color: var(--gold-light); background: #4e4064; }
+.wall-reactions button[data-preview=true] { border-color: var(--gold); }
+.reaction-count {
+  position: absolute; translate: 1.15rem 1rem; padding-inline: .32rem; border-radius: 1rem;
+  font-size: .8rem; font-weight: 800; color: var(--paper); background: var(--primary);
+}
+.reaction-meaning {
+  display: none; position: absolute; bottom: calc(100% + .5rem); left: 50%; translate: -50%;
+  width: max-content; max-width: 100%; padding: .3rem .8rem; border-radius: .4rem;
+  color: var(--paper); background: var(--ink); font-weight: 800; font-size: .92rem; line-height: 1.3;
+  pointer-events: none; text-align: center;
+}
+.wall-reactions button:is(:focus-visible,[data-preview=true]) .reaction-meaning { display: block; }
+@media (hover: hover) {
+  .wall-reactions:not(:has(:focus-visible)) button:hover .reaction-meaning { display: block; }
+}
+.wish-opening, .wish-meteor { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .tree-wish .wish-box { transition: transform .16s ease-out; }
+  .tree-wish:is(:hover,:focus-visible) .wish-box { transform: translateY(-2px) scale(1.08); }
+  .tree-wish[data-new=true] .wish-box { animation: land-gift .3s .78s ease-out backwards; }
+  .wish-meteor {
+    display: block; position: absolute; width: 36px; height: 36px;
+    pointer-events: none; animation: meteor-drop 1s ease-in both;
+  }
+  .wish-meteor::before {
+    content: ""; position: absolute; left: 25%; bottom: 50%; width: 50%; height: 125px;
+    transform-origin: center bottom; rotate: 54deg;
+    background: linear-gradient(transparent, #ffce56 85%, #fff8cd);
+    clip-path: polygon(48% 0, 100% 100%, 0 100%);
+  }
+  .wish-meteor::after {
+    content: ""; position: absolute; inset: 0;
+    background: #fff3ac;
+    clip-path: polygon(50% 0, 64% 34%, 100% 38%, 73% 63%, 81% 100%, 50% 80%, 19% 100%, 27% 63%, 0 38%, 36% 34%);
+  }
+  .wish-opening {
+    display: block; position: absolute; z-index: 3; pointer-events: none;
+    width: 110px; left: 50%; top: min(50%, 42dvh); translate: -50% -50%;
+    animation: unwrap .64s ease-out both;
+  }
+  .wish-opening .wish-box { width: 100%; overflow: visible; }
+  .wish-opening .box-lid { transform-origin: 24px 20px; animation: lift-lid .31s .13s ease-out both; }
+  .wish-opening .box-note { animation: lift-note .28s .18s ease-out both; }
+  .wish-opening .click-spark {
+    position: absolute; top: 41%; left: 50%;
+    animation: gift-spark .4s .13s ease-out both;
+  }
+  .wish-opening .click-star::before { background: #fff0ac; }
+  .wish-letter { animation: unfold-letter .4s .39s cubic-bezier(.22,.8,.3,1) backwards; }
+  .wish-letter::after {
+    content: ""; position: absolute; inset: 50% 0 0; transform-origin: center top;
+    pointer-events: none; z-index: 3;
+    background: linear-gradient(#333967, var(--surface));
+    animation: paper-fold .34s .41s ease-out both;
+  }
+  @keyframes meteor-drop {
+    from { transform: translate(240px,-174px) scale(.45); opacity: 0; }
+    20% { opacity: 1; }
+    78% { transform: none; opacity: 1; }
+    to { transform: scale(.1); opacity: 0; }
+  }
+  @keyframes land-gift {
+    from { transform: scale(.4); opacity: 0; }
+    65% { transform: scale(1.14); }
+  }
+  @keyframes unwrap {
+    0% { transform: scale(.4) rotate(-10deg); opacity: 0; }
+    22%, 64% { transform: none; opacity: 1; }
+    100% { transform: translateY(95px) scale(.72); opacity: 0; visibility: hidden; }
+  }
+  @keyframes lift-lid {
+    54% { opacity: 1; }
+    to { transform: translate(24px,-44px) rotate(38deg); opacity: 0; }
+  }
+  @keyframes lift-note {
+    78% { transform: translateY(-26px); opacity: 1; }
+    to { transform: translateY(-27px); opacity: 0; }
+  }
+  @keyframes gift-spark {
+    from { transform: translateY(-18px) scale(.35); opacity: 0; }
+    35% { transform: translateY(-91px) scale(1.2); opacity: 1; }
+    to { transform: translateY(-126px) scale(.45); opacity: 0; }
+  }
+  @keyframes unfold-letter {
+    from { transform: translateY(-20px) scale(.14); clip-path: inset(0 0 50%); opacity: 0; }
+    25% { transform: translateY(-3%) scale(.64); clip-path: inset(0 0 50%); opacity: 1; }
+    to { transform: none; clip-path: inset(0); }
+  }
+  @keyframes paper-fold {
+    from { transform: perspective(850px) rotateX(180deg); }
+    55% { opacity: 1; }
+    to { transform: perspective(850px) rotateX(0deg); opacity: 0; visibility: hidden; }
+  }
+}

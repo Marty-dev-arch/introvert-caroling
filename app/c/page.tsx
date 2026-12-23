@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { CarolView } from "@/components/performance/CarolView";
 import { StageBackdrop } from "@/components/performance/StageBackdrop";
 import { getCarol } from "@/lib/carols";
-import { decodeCarol, encodeCarol } from "@/lib/payload";
+import { decodeCarol, doorName, encodeCarol } from "@/lib/payload";
 import { SITE_NAME } from "@/lib/site";
 import { STAGE_COPY } from "@/lib/stage-copy";
 import "../realm.css";
@@ -26,13 +26,14 @@ export async function generateMetadata({ searchParams }: PageProps<"/c">): Promi
   const song = getCarol(carol.s);
   // In the language the sender chose for the carol page.
   const copy = STAGE_COPY[carol.lg ?? "en"];
-  const title = `${copy.isCaroling(carol.f)} 🎄`;
+  const from = doorName(carol);
+  const title = `${copy.isCaroling(from)} 🎄`;
   const description = copy.shareDescription(song?.title ?? "a Christmas carol");
   const image = {
-    url: `/api/og?d=${encodeCarol(carol)}`,
+    url: `/api/og?d=${encodeCarol({ v: 1, ch: carol.ch, t: carol.t, s: carol.s, lg: carol.lg, f: from, to: "", m: "" })}`,
     width: 1200,
     height: 630,
-    alt: `${carol.f}'s carolers at your door`,
+    alt: `${from}'s carolers at your door`,
   };
 
   return {
