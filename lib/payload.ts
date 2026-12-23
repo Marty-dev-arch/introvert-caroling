@@ -34,6 +34,8 @@ export type CarolPayload = {
   ch: CharacterId[];
   /** song id */
   s: string;
+  /** Missing on existing and open links. */
+  identity?: "surprise" | "anonymous";
   /** from */
   f: string;
   /** to */
@@ -226,11 +228,13 @@ export function normalizeCarol(input: unknown): CarolPayload {
     to: cleanName(raw.to),
     m: cleanMessage(raw.m),
   };
+  if (raw.identity === "surprise" || raw.identity === "anonymous") payload.identity = raw.identity;
   // Links made before scenes existed (or with an unknown one) start on the porch.
   if (isSceneId(raw.sc) && raw.sc !== DEFAULT_SCENE) payload.sc = raw.sc;
   if (isOpenDate(raw.od)) payload.od = raw.od;
   if (raw.lg === "tl") payload.lg = "tl";
   if (raw.nb === 1 || raw.nb === true) payload.nb = 1;
+  if (payload.identity === "anonymous") return { ...payload, f: "", to: "" };
   // One pamasko method per carol: a wallet (number and/or QR) wins over a link.
   const number = cleanMobile(raw.n);
   const qr = cleanQrPh(raw.q);
@@ -264,10 +268,16 @@ function fromBase64Url(encoded: string): string {
   return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
 }
 
+export function doorName(carol: CarolPayload, language: string = carol.lg ?? "en") {
+  return carol.identity ? (language === "tl" ? "Isang kaibigan" : "Someone") : carol.f;
+}
+
 export function encodeCarol(payload: CarolPayload): string {
   const clean = normalizeCarol(payload);
   // Leave out empty optional fields to keep links short.
-  const compact: Partial<CarolPayload> = { v: clean.v, t: clean.t, ch: clean.ch, s: clean.s, f: clean.f };
+  const compact: Partial<CarolPayload> = { v: clean.v, t: clean.t, ch: clean.ch, s: clean.s };
+  if (clean.identity) compact.identity = clean.identity;
+  if (clean.identity !== "anonymous") compact.f = clean.f;
   if (clean.to) compact.to = clean.to;
   if (clean.m) compact.m = clean.m;
   if (clean.sc) compact.sc = clean.sc;
@@ -285,7 +295,7 @@ export function encodeCarol(payload: CarolPayload): string {
 
 /**
  * Returns the carol, or null when the link is missing, mangled, from an
- * unknown future version, or has no sender name.
+ * unknown future version, or lacks a required sender name.
  */
 export function decodeCarol(encoded: string | null | undefined): CarolPayload | null {
   if (!encoded || encoded.length > LIMITS.encoded) return null;
@@ -299,7 +309,7 @@ export function decodeCarol(encoded: string | null | undefined): CarolPayload | 
     return null;
   }
   const carol = normalizeCarol(data);
-  return carol.f ? carol : null;
+  return carol.f || carol.identity === "anonymous" ? carol : null;
 }
 
 export function carolPath(payload: CarolPayload): string {

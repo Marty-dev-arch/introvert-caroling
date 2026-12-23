@@ -5,6 +5,7 @@ import { CONTACT_EMAIL, CONTACT_NAME, CONTACT_PHONE, telHref } from '@/lib/site'
 
 const LINKS = [
   { href: '/create', label: 'Make a carol' },
+  { href: '/wish-wall', label: 'Wish Wall' },
   { href: '/about', label: 'About' },
   { href: '/privacy', label: 'Privacy' },
   { href: '/contact', label: 'Contact' },

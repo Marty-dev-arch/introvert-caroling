@@ -3,7 +3,7 @@
 import { useId } from "react";
 import { LIMITS } from "@/lib/payload";
 
-export type MessageFields = { f: string; to: string; m: string };
+export type MessageFields = { f: string; to: string; m: string; identity: "open" | "surprise" | "anonymous" };
 
 type Props = {
   value: MessageFields;
@@ -19,7 +19,24 @@ export function MessageForm({ value, onChange }: Props) {
 
   return (
     <div className="grid gap-5">
-      <div className="grid gap-5 sm:grid-cols-2">
+      <fieldset>
+        <legend className="font-extrabold">When should they see your name?</legend>
+        <div className="mt-1 flex flex-wrap gap-x-5">
+          {(["open", "surprise", "anonymous"] as const).map(identity => (
+            <label key={identity} className="flex min-h-11 items-center gap-2">
+              <input className="size-5 accent-primary" type="radio" name="identity"
+                checked={value.identity === identity} onChange={() => onChange({ identity })} />
+              {{ open: "Open", surprise: "Surprise", anonymous: "Anonymous" }[identity]}
+            </label>
+          ))}
+        </div>
+        <p className="text-sm text-ink-soft">
+          {value.identity === "anonymous" ? "Both names and pamasko details stay out of the link. Leave identifying details out of your note too."
+            : value.identity === "surprise" ? "Your name appears after the song. Anyone who decodes the link can still see it."
+            : "Your name appears at the door and in link previews."}
+        </p>
+      </fieldset>
+      {value.identity !== "anonymous" && <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor={`${id}-to`} className="mb-1.5 block font-extrabold">
             To
@@ -49,7 +66,7 @@ export function MessageForm({ value, onChange }: Props) {
             onChange={(e) => onChange({ f: e.target.value })}
           />
         </div>
-      </div>
+      </div>}
 
       <div>
         <label htmlFor={`${id}-msg`} className="mb-1.5 block font-extrabold">

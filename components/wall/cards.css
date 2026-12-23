@@ -1,0 +1,32 @@
+.wish-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1.5rem;
+}
+.wish-cards > li { min-width: 0; }
+.wish-card {
+  position: relative;
+  text-align: left;
+  padding: 1.15rem .45rem;
+  overflow-wrap: anywhere;
+}
+.wish-card header { display: flex; align-items: center; gap: .8rem; }
+.wish-card header p { color: var(--ink); font-size: .9rem; }
+.wish-card .wish-box { flex: none; width: 32px; }
+.wish-cards .wish-card b { font-weight: 600; }
+.wish-card > p { margin-top: .9rem; font: 600 1.1rem/1.55 var(--font-sans); }
+.wish-card header :is(a,button) {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: .5rem;
+}
+.wish-card header :is(a,button):is(:hover,:focus-visible) { background: var(--highlight); }
+.wall-action {
+  min-height: 44px;
+  padding: .45rem;
+  font-weight: 700;
+  color: var(--ink);
+}

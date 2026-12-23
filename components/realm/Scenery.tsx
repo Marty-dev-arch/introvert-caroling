@@ -144,7 +144,6 @@ export function Horizon({ className = "", compact = false }: { className?: strin
 export function Flourish({ className = "" }: { className?: string }) {
   return (
     <svg viewBox="0 0 240 16" className={`flourish ${className}`} aria-hidden="true">
-      <path d="M0 8H102M138 8H240" stroke="currentColor" strokeWidth="2" />
       <path d="M120 0l3 5 6 1-5 4 1 6-5-3-5 3 1-6-5-4 6-1Z" fill="var(--primary)" />
     </svg>
   );

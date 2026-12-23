@@ -45,8 +45,8 @@ const PROMISES: { element: ElementId; title: string; body: React.ReactNode }[] =
   },
   {
     element: "frost",
-    title: "No database",
-    body: "The singers, the song, the colours and your note all live inside the link itself. Nothing is saved on our side.",
+    title: "A wish for a stranger",
+    body: <>Personal carols live in their links. The <Link href="/wish-wall">Wish Wall</Link> saves public wishes and private carols so you can come back to hear them.</>,
   },
   {
     element: "ember",
@@ -110,7 +110,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* No accounts, no database */}
+      {/* Personal links and guest wishes */}
       <section aria-labelledby="promises" className="mx-auto w-full max-w-5xl px-5 pt-24 sm:px-8">
         <SectionHeading id="promises">Nothing to sign up for</SectionHeading>
 

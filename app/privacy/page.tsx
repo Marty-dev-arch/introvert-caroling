@@ -9,14 +9,15 @@ import "../info.css";
 export const metadata: Metadata = pageMetadata({
   title: "Privacy",
   description:
-    "What E-Caroling stores (almost nothing), how carol links work, and how ads and cookies are used.",
+    "How personal carol links work, what the Wish Wall saves and how ads and cookies are used.",
   path: "/privacy",
 });
 
-const UPDATED = "December 12, 2026";
+const UPDATED = "December 23, 2026";
 
 const SECTIONS = [
   { id: "link", label: "The link" },
+  { id: "wall", label: "Wish Wall" },
   { id: "device", label: "Your device" },
   { id: "pamasko", label: "Pamasko" },
   { id: "ads", label: "Ads & cookies" },
@@ -52,7 +53,7 @@ export default function PrivacyPage() {
   return (
     <main className="realm flex flex-1 flex-col">
       <PageHero eyebrow="The fine print" title="Privacy" footnote={<>Last updated {UPDATED}</>}>
-        Short version: we don&rsquo;t keep your carols, and there are no accounts.
+        Personal carols travel in links. The Wish Wall saves wishes and private carols. Neither needs an account.
       </PageHero>
 
       {/* The short version, at a glance */}
@@ -60,8 +61,8 @@ export default function PrivacyPage() {
         <SectionHeading id="glance">At a glance</SectionHeading>
 
         <ul className="mt-12 grid gap-5 sm:grid-cols-3">
-          <GildedCard element="frost" title="No database">
-            <p>Your carol lives inside the link you share. We don&rsquo;t save carols anywhere.</p>
+          <GildedCard element="frost" title="Public wishes">
+            <p>Anyone can read a published wish. You decide whether to receive private carols.</p>
           </GildedCard>
           <GildedCard element="starlight" title="Stays on your device">
             <p>Your colour theme and unfinished carol are kept in your browser, never sent to us.</p>
@@ -82,13 +83,18 @@ export default function PrivacyPage() {
 
       {/* The full policy, one panel per topic */}
       <div className="mx-auto flex w-full max-w-3xl flex-col gap-14 px-5 pt-16 pb-14 sm:px-8">
-        <PolicyPanel id="link" element="frost" title="Your carols live in the link">
+        <PolicyPanel id="link" element="frost" title="Personal carols live in the link">
           <p>
             When you make a carol, everything in it (your name, the recipient&rsquo;s name, your note, the
             singers, the song, the theme and any pamasko GCash or Maya number, QR or payment link) is packed
-            into the link you share. We don&rsquo;t have a database and don&rsquo;t save carols.
+            into the link you share. We don&rsquo;t save personal carols in the Wish Wall database.
           </p>
           <ul>
+            <li>
+              Open shows your name at the door. Surprise waits until the song ends, but your
+              name is still encoded in the link. Anonymous leaves both names and pamasko fields
+              out of the link. Your note can still identify you.
+            </li>
             <li>
               <strong>Anyone with the link can open the carol.</strong> Share it only with people you want to
               read it, and don&rsquo;t put anything in your note you wouldn&rsquo;t write on a Christmas card.
@@ -104,6 +110,30 @@ export default function PrivacyPage() {
               preview.
             </li>
           </ul>
+        </PolicyPanel>
+
+        <PolicyPanel id="wall" element="pine" title="The Wish Wall and your inbox">
+          <p>
+            Supabase stores your wish, avatar, gift box colour, category, optional nickname and reactions.
+            Your words or nickname can identify you. Anyone can read published wishes, including older
+            Christmas trees, until you delete them or they are hidden. Archives begin January 7 in Manila.
+          </p>
+          <p>
+            A private browser cookie gives you access for 90 days. Anyone with your recovery link can
+            use your inbox and manage your wishes. Each link works once for 30 days or until replaced.
+            Losing both the cookie and the link means losing access.
+          </p>
+          <p>
+            Allow carols on a wish to receive private songs, notes and gifts for up to 90 days.
+            In My wishes you can stop deliveries or delete the wish. Existing carols stay in your inbox
+            until you delete them or they expire. You can block senders, but a new browser can evade a block.
+          </p>
+          <p>
+            Cloudflare Turnstile checks submissions for spam. We use random visitor IDs and a keyed
+            network identifier for abuse limits and reports. Filters can miss abuse or flag harmless text.
+            Reported carols and wishes that meet the reporting threshold stay hidden pending review.
+            We retain blocks and reports to enforce these choices. Reports go away with the item.
+          </p>
         </PolicyPanel>
 
         <PolicyPanel id="device" element="starlight" title="What’s saved on your device">
@@ -182,8 +212,8 @@ export default function PrivacyPage() {
 
         <PolicyPanel id="rights" element="frost" title="Your rights">
           <p>
-            Because we don&rsquo;t store carols or accounts, there&rsquo;s usually nothing about you for us to
-            look up, correct or delete. If you have a question under the Philippine Data Privacy Act of 2012 or
+            You can delete your wishes and inbox carols from the Wish Wall.
+            If you have a question under the Philippine Data Privacy Act of 2012 or
             any other privacy law, <Link href="/contact">contact us</Link>.
           </p>
         </PolicyPanel>

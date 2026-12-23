@@ -20,6 +20,7 @@ export function pamaskoOf(carol: CarolPayload): Pamasko | null {
 
 type Props = {
   carol: CarolPayload;
+  gift?: string;
   song: Carol;
   copy: StageCopy;
   /** The sender's own preview: no ads or "carol back". */
@@ -33,7 +34,7 @@ type Props = {
 };
 
 /** After the song: the letter, the pamasko, an encore, and a way to carol back. */
-export function Finale({ carol, song, copy, preview, cheers, onSingAgain, onRequest, ref }: Props) {
+export function Finale({ carol, song, copy, preview, gift, cheers, onSingAgain, onRequest, ref }: Props) {
   const pamasko = pamaskoOf(carol);
 
   return (
@@ -44,12 +45,13 @@ export function Finale({ carol, song, copy, preview, cheers, onSingAgain, onRequ
           ★
         </span>
         <LetterCard
-          from={carol.f}
+          from={carol.identity === "anonymous" ? copy.friend : carol.f}
           to={carol.to}
           message={carol.m}
           className="stage-letter-body"
           labels={copy}
         />
+        {gift && <p className="mt-3 text-xl">{gift}</p>}
       </div>
 
       {pamasko ? (
@@ -83,12 +85,12 @@ export function Finale({ carol, song, copy, preview, cheers, onSingAgain, onRequ
 
       {preview ? null : (
         <>
-          <div className="carol-back mt-10">
+          {carol.identity !== "anonymous" && <div className="carol-back mt-10">
             <p className="text-ink-soft">{copy.carolBackLead}</p>
             <Link href={replyHref(carol)} className="btn-candy mt-3">
               <span aria-hidden="true">💌</span> {copy.carolBack(carol.f)}
             </Link>
-          </div>
+          </div>}
           {/* The only ad on this page, and only after the song. */}
           <AdSlot className="mt-10" />
         </>
