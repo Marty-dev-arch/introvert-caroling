@@ -35,8 +35,17 @@ export const CAROL_PATH = "/c";
  * - on /c: the theme inside the carol link (not saved)
  * Only known theme ids are applied; anything odd is ignored.
  */
-export const THEME_INIT_SCRIPT = `(function(){var ids=${JSON.stringify(THEME_IDS)},t=null;
-try{t=localStorage.getItem(${JSON.stringify(THEME_STORAGE_KEY)})}catch(e){}
-try{if(location.pathname===${JSON.stringify(CAROL_PATH)}){var d=new URLSearchParams(location.search).get("d");
+export function serializeInlineScriptJson(value: unknown): string {
+  return JSON.stringify(value)
+    .replace(/</g, "\\u003c")
+    .replace(/>/g, "\\u003e")
+    .replace(/&/g, "\\u0026")
+    .replace(/\u2028/g, "\\u2028")
+    .replace(/\u2029/g, "\\u2029");
+}
+
+export const THEME_INIT_SCRIPT = `(function(){var ids=${serializeInlineScriptJson(THEME_IDS)},t=null;
+try{t=localStorage.getItem(${serializeInlineScriptJson(THEME_STORAGE_KEY)})}catch(e){}
+try{if(location.pathname===${serializeInlineScriptJson(CAROL_PATH)}){var d=new URLSearchParams(location.search).get("d");
 if(d&&d.length<4000){var j=JSON.parse(atob(d.replace(/-/g,"+").replace(/_/g,"/")));if(j&&ids.indexOf(j.t)>-1)t=j.t}}}catch(e){}
 if(ids.indexOf(t)>-1)document.documentElement.setAttribute("data-theme",t)})()`;
